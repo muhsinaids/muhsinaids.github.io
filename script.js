@@ -1,8 +1,3 @@
-/* ============================================
-   MUHSIN PORTFOLIO — script.js
-   ============================================ */
-
-/* ── CUSTOM CURSOR ── */
 const cursor = document.getElementById('cursor');
 const ring   = document.getElementById('cursor-ring');
 
@@ -19,7 +14,6 @@ function animateCursor() {
   cursor.style.left = mx + 'px';
   cursor.style.top  = my + 'px';
 
-  // Ring lags behind for smooth trail effect
   rx += (mx - rx) * 0.12;
   ry += (my - ry) * 0.12;
   ring.style.left = rx + 'px';
@@ -29,45 +23,12 @@ function animateCursor() {
 }
 animateCursor();
 
-/* ── SCROLL REVEAL ── */
 const reveals = document.querySelectorAll('.reveal');
-const intro = document.getElementById('page-intro');
-const enterButton = document.getElementById('enter-portfolio');
-
-function revealPortfolio() {
-  if (!intro || intro.classList.contains('hidden')) return;
-  document.body.classList.add('loaded');
-  document.body.classList.remove('intro-active');
-  intro.classList.add('hidden');
-}
-
-window.enterPortfolio = revealPortfolio;
-
-window.addEventListener('load', () => {
-  document.body.classList.add('loaded');
-});
-
-enterButton?.addEventListener('click', revealPortfolio);
-
-intro?.addEventListener('click', event => {
-  if (event.target === intro) revealPortfolio();
-});
-
-document.addEventListener('keydown', event => {
-  if ((event.key === 'Enter' || event.key === ' ') && document.body.classList.contains('intro-active')) {
-    event.preventDefault();
-    revealPortfolio();
-  }
-});
-
-window.addEventListener('DOMContentLoaded', () => {
-  document.body.classList.add('intro-active');
-});
 
 const observer = new IntersectionObserver(entries => {
   entries.forEach((entry, i) => {
     if (entry.isIntersecting) {
-      // Stagger each card by 80ms
+
       setTimeout(() => {
         entry.target.classList.add('visible');
       }, i * 80);
@@ -78,7 +39,6 @@ const observer = new IntersectionObserver(entries => {
 
 reveals.forEach(el => observer.observe(el));
 
-/* ── NAV ACTIVE LINK HIGHLIGHT ── */
 const sections = document.querySelectorAll('section[id]');
 const navLinks = document.querySelectorAll('.nav-links a');
 
